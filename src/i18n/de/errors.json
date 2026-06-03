@@ -1,0 +1,17 @@
+{
+  "User": {
+    "UserNotFound": "Benutzer nicht gefunden",
+    "DuplicateEmail": "Ein anderer Benutzer mit dieser E-Mail existiert bereits",
+    "InvalidCredentials": "Ungültige E-Mail oder Passwort",
+    "CreateFailed": "Benutzer konnte nicht erstellt werden",
+    "FetchFailed": "Fehler beim Abrufen des Benutzers",
+    "UpdateFailed": "Fehler beim Aktualisieren des Benutzers",
+    "DeleteFailed": "Fehler beim Löschen des Benutzers"
+  },
+  "Auth": {
+    "TokenRequired": "Authentifizierungstoken erforderlich",
+    "InvalidToken": "Ungültiger oder abgelaufener Token",
+    "UserMissing": "Benutzerinformationen fehlen",
+    "AccessDenied": "Sie haben keine Berechtigung, auf diese Ressource zuzugreifen"
+  }
+}

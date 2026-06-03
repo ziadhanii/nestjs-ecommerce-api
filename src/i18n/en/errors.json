@@ -1,0 +1,17 @@
+{
+  "User": {
+    "UserNotFound": "User not found",
+    "DuplicateEmail": "Another user with same email exists",
+    "InvalidCredentials": "Invalid email/password",
+    "CreateFailed": "Failed to create user",
+    "FetchFailed": "Failed to fetch user",
+    "UpdateFailed": "Failed to update user",
+    "DeleteFailed": "Failed to delete user"
+  },
+  "Auth": {
+    "TokenRequired": "Authentication token is required",
+    "InvalidToken": "Invalid or expired token",
+    "UserMissing": "User information is missing",
+    "AccessDenied": "You do not have permission to access this resource"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "User": {
+    "UserNotFound": "Utilisateur introuvable",
+    "DuplicateEmail": "Un autre utilisateur avec le même email existe déjà",
+    "InvalidCredentials": "Email ou mot de passe invalide",
+    "CreateFailed": "Erreur lors de la création de l'utilisateur",
+    "FetchFailed": "Erreur lors de la récupération de l'utilisateur",
+    "UpdateFailed": "Erreur lors de la mise à jour de l'utilisateur",
+    "DeleteFailed": "Erreur lors de la suppression de l'utilisateur"
+  },
+  "Auth": {
+    "TokenRequired": "Token d'authentification requis",
+    "InvalidToken": "Token invalide ou expiré",
+    "UserMissing": "Informations utilisateur manquantes",
+    "AccessDenied": "Vous n'avez pas la permission d'accéder à cette ressource"
+  }
+}
