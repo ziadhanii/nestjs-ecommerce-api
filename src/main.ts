@@ -1,16 +1,31 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ValidationPipe } from '@nestjs/common';
+import { I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.useGlobalPipes(
-    new ValidationPipe({
+    new I18nValidationPipe({
       whitelist: true,
       transform: true,
       forbidNonWhitelisted: true,
+    }),
+  );
+
+  app.useGlobalFilters(
+    new I18nValidationExceptionFilter({
+      responseBodyFormatter: (_, exc, errors) => ({
+        statusCode: exc.getStatus(),
+        error: 'Validation Error',
+        errors,
+      }),
+      errorFormatter: (errors) =>
+        errors.map((error) => ({
+          field: error.property,
+          messages: Object.values(error.constraints ?? {}),
+        })),
     }),
   );
 
@@ -29,6 +44,17 @@ async function bootstrap() {
       },
       'JWT-auth',
     )
+    .addGlobalParameters({
+      name: 'Accept-Language',
+      in: 'header',
+      required: false,
+      description: 'Request language',
+      schema: {
+        type: 'string',
+        default: 'en',
+        enum: ['en', 'ar', 'de', 'fr', 'it', 'es'],
+      },
+    })
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
