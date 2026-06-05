@@ -58,8 +58,7 @@ export class UserService {
     if (exists) {
       return Result.failure(UserErrors.DuplicateEmail);
     }
-    createUserDto.active = true;
-    createUserDto.password = await bcrypt.hash(createUserDto.password, 10);
+
     const created = await this.userModel.create(createUserDto);
     return Result.success(created);
   }

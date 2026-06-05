@@ -9,6 +9,7 @@ import {
   I18nModule,
 } from 'nestjs-i18n';
 import { AccountModule } from './account/account.module';
+import { AuthModule } from './auth/auth.module';
 import * as path from 'path';
 
 @Module({
@@ -33,6 +34,7 @@ import * as path from 'path';
       signOptions: { expiresIn: '1h' },
     }),
     AccountModule,
+    AuthModule,
   ],
 })
 export class AppModule {}

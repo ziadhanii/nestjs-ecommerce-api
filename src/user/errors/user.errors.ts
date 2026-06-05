@@ -4,7 +4,7 @@ import { AppError } from '../../shared/results/app-error';
 export class UserErrors {
   static readonly InvalidCredentials = new AppError(
     'User.InvalidCredentials',
-    'Invalid email/password',
+    'Invalid email or password',
     HttpStatus.UNAUTHORIZED,
   );
 

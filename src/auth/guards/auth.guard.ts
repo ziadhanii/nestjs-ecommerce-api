@@ -21,7 +21,11 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      request.user = await this.jwtService.verifyAsync<JwtPayload>(token);
+      request.user = await this.jwtService.verifyAsync<JwtPayload>(token, {
+        issuer: process.env.JWT_ISSUER,
+        audience: process.env.JWT_AUDIENCE,
+      });
+
       return true;
     } catch {
       return toProblem(Result.failure(AuthErrors.InvalidToken));
