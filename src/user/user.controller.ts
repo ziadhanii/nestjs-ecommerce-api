@@ -23,7 +23,7 @@ import { QueryDto } from '../shared/query.dto';
 
 @Controller('users')
 @Serialize(UserDto)
-@Auth(UserRoleEnum.ADMIN)
+//@Auth(UserRoleEnum.ADMIN)
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
