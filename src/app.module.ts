@@ -8,6 +8,7 @@ import {
   I18nJsonLoader,
   I18nModule,
 } from 'nestjs-i18n';
+import { AccountModule } from './account/account.module';
 import * as path from 'path';
 
 @Module({
@@ -29,8 +30,9 @@ import * as path from 'path';
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: '60s' },
+      signOptions: { expiresIn: '1h' },
     }),
+    AccountModule,
   ],
 })
 export class AppModule {}
