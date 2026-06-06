@@ -6,7 +6,8 @@
     "CreateFailed": "فشل في إنشاء المستخدم",
     "FetchFailed": "فشل في جلب المستخدم",
     "UpdateFailed": "فشل في تحديث المستخدم",
-    "DeleteFailed": "فشل في حذف المستخدم"
+    "DeleteFailed": "فشل في حذف المستخدم",
+    "AccountDisabled": "تم تعطيل حسابك. يرجى الاتصال بالدعم."
   },
   "Auth": {
     "TokenRequired": "مطلوب رمز التحقق",

@@ -6,7 +6,8 @@
     "CreateFailed": "Failed to create user",
     "FetchFailed": "Failed to fetch user",
     "UpdateFailed": "Failed to update user",
-    "DeleteFailed": "Failed to delete user"
+    "DeleteFailed": "Failed to delete user",
+    "AccountDisabled": "Your account has been disabled. Please contact support."
   },
   "Auth": {
     "TokenRequired": "Authentication token is required",

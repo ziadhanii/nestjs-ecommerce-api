@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { UserRoleEnum } from './enums/user-role.enum';
 import { GenderEnum } from './enums/gender.enum';
 import * as bcrypt from 'bcrypt';
+import { HydratedDocument } from 'mongoose';
 
 @Schema({
   timestamps: true,
@@ -48,8 +49,9 @@ export class User {
   address?: string;
 }
 
-export const UserSchema = SchemaFactory.createForClass(User);
+export type UserDocument = HydratedDocument<User>;
 
+export const UserSchema = SchemaFactory.createForClass(User);
 UserSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);

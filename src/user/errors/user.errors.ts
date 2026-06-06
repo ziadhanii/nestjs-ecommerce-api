@@ -10,7 +10,7 @@ export class UserErrors {
 
   static readonly DuplicateEmail = new AppError(
     'User.DuplicateEmail',
-    'Another user with same email exists',
+    'Another user with the same email already exists',
     HttpStatus.CONFLICT,
   );
 
@@ -18,5 +18,11 @@ export class UserErrors {
     'User.UserNotFound',
     'User not found',
     HttpStatus.NOT_FOUND,
+  );
+
+  static readonly AccountDisabled = new AppError(
+    'User.AccountDisabled',
+    'Your account has been disabled',
+    HttpStatus.FORBIDDEN,
   );
 }
