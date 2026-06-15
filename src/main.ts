@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
+import { Request, Response } from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -68,6 +69,15 @@ async function bootstrap() {
     swaggerOptions: {
       persistAuthorization: true,
     },
+  });
+
+  app.use('/', (req: Request, res: Response) => {
+    res
+      .status(200)
+      .type('html')
+      .send(
+        `Welcome to the E-Commerce API! Visit <a href="${req.protocol}://${req.get('host')}/swagger">API documentation</a>`,
+      );
   });
 
   const port = process.env.PORT || 3000;

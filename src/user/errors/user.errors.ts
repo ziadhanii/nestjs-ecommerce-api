@@ -25,4 +25,22 @@ export class UserErrors {
     'Your account has been disabled',
     HttpStatus.FORBIDDEN,
   );
+
+  static readonly InvalidVerificationCode = new AppError(
+    'User.InvalidVerificationCode',
+    'Invalid verification code',
+    HttpStatus.BAD_REQUEST,
+  );
+
+  static readonly VerificationCodeExpired = new AppError(
+    'User.VerificationCodeExpired',
+    'Verification code has expired, please request a new one',
+    HttpStatus.BAD_REQUEST,
+  );
+
+  static readonly TooManyRequests = new AppError(
+    'User.TooManyRequests',
+    'Too many requests, please try again later',
+    HttpStatus.TOO_MANY_REQUESTS,
+  );
 }

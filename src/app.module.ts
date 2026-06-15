@@ -10,7 +10,9 @@ import {
 } from 'nestjs-i18n';
 import { AccountModule } from './account/account.module';
 import { AuthModule } from './auth/auth.module';
+import { MailModule } from './mail/mail.module';
 import * as path from 'path';
+import { MailerModule } from '@nestjs-modules/mailer';
 
 @Module({
   imports: [
@@ -27,7 +29,17 @@ import * as path from 'path';
       },
       resolvers: [AcceptLanguageResolver],
     }),
-    UserModule,
+    MailerModule.forRoot({
+      transport: {
+        host: 'smtp.ethereal.email',
+        port: 587,
+        secure: false,
+        auth: {
+          user: process.env.EMAIL_USERNAME,
+          pass: process.env.EMAIL_PASSWORD,
+        },
+      },
+    }),
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET,
@@ -35,6 +47,8 @@ import * as path from 'path';
     }),
     AccountModule,
     AuthModule,
+    MailModule,
+    UserModule,
   ],
 })
 export class AppModule {}
