@@ -43,6 +43,8 @@ src/
 
 Auth, account and user endpoints are complete and wired into Swagger.
 
+The `/users` routes are open right now: the `@Auth(UserRoleEnum.ADMIN)` decorator on `UserController` is commented out, so only `/account/*` actually sits behind the guards.
+
 Not implemented: products, categories, carts, orders, payments. Also missing: refresh tokens, rate limiting (a `TooManyRequests` error is defined but unused), and email verification. `PUT /account/status` deactivates the account rather than toggling it. The Swagger description in `src/main.ts` still lists the modules from the original plan.
 
 Tests: only the default scaffold end-to-end spec is present, and it expects a `Hello World!` route that does not exist, so `npm run test:e2e` fails. There are no unit tests.
