@@ -1,4 +1,6 @@
 # NestJS E-Commerce API
+**Live:** https://nestjs-ecommerce-api-theta.vercel.app/
+
 
 A NestJS REST API for users and authentication: JWT login, registration, email password-reset codes, user management with pagination, self-service account endpoints, localized error and validation messages, and Swagger docs.
 
