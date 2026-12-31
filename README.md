@@ -4,6 +4,14 @@ A NestJS REST API for users and authentication: JWT login, registration, email p
 
 The repository name comes from the original plan. Products, categories, carts, orders and payments are **not** implemented yet; what exists is the account and auth side.
 
+## Live demo
+
+- Base URL: **https://nestjs-ecommerce-api-theta.vercel.app**
+- `POST /auth/register` then `POST /auth/login` both work against the live instance.
+
+Runs on Vercel's free Hobby plan as a serverless function (`api/index.ts` boots the same Nest app, `vercel.json` routes every path to it and bundles `src/i18n`), with data in a free MongoDB Atlas M0 cluster. `tsconfig.build.json` excludes `api/` so `nest build` still emits `dist/main.js` for a normal `npm start`.
+
+
 ## Stack
 
 - NestJS 11 on Express, TypeScript
