@@ -1,5 +1,14 @@
 {
   "version": 2,
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
-  "functions": { "api/index.ts": { "includeFiles": "src/i18n/**" } }
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "{src/i18n/**,node_modules/swagger-ui-dist/**}"
+    }
+  }
 }
